@@ -3,6 +3,7 @@ package albaguard.engine;
 import albaguard.service.ValidationException;
 
 import java.util.Map;
+import java.util.OptionalInt;
 
 /**
  * 연도별 최저임금(시간급, 원). docs/CALC_RULES.md 6장 V1.
@@ -29,5 +30,11 @@ public final class MinimumWageTable {
             throw new ValidationException(year + "년 최저임금 정보가 없습니다. (2025~2027년만 지원합니다.)");
         }
         return wage;
+    }
+
+    /** 해당 연도의 최저임금. 표에 없는 연도면 빈 값(예외를 던지지 않는다). */
+    public static OptionalInt findWage(int year) {
+        Integer wage = WAGES.get(year);
+        return wage == null ? OptionalInt.empty() : OptionalInt.of(wage);
     }
 }
