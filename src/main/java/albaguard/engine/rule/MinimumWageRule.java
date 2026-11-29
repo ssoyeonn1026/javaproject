@@ -5,7 +5,6 @@ import albaguard.domain.Violation;
 import albaguard.domain.ViolationType;
 import albaguard.engine.MinimumWageTable;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.OptionalInt;
 
@@ -24,10 +23,7 @@ public class MinimumWageRule implements ViolationRule {
     @Override
     public List<Violation> check(ViolationContext ctx) {
         Contract contract = ctx.contract();
-        LocalDate monthStart = ctx.month().atDay(1);
-        LocalDate monthEnd = ctx.month().atEndOfMonth();
-        if (contract.startDate().isAfter(monthEnd)
-                || (contract.endDate() != null && contract.endDate().isBefore(monthStart))) {
+        if (!ContractPeriod.overlaps(contract, ctx.month())) {
             return List.of();
         }
 
@@ -36,9 +32,7 @@ public class MinimumWageRule implements ViolationRule {
             return List.of();
         }
 
-        LocalDate judgeDate = contract.endDate() != null && contract.endDate().isBefore(monthEnd)
-                ? contract.endDate() : monthEnd;
-        boolean reduced = ProbationReduction.isAllowedOn(contract, judgeDate);
+        boolean reduced = ProbationReduction.isAllowedOn(contract, ContractPeriod.judgeDate(contract, ctx.month()));
         int legalMinimum = minimumWage.getAsInt();
         int required = reduced ? (legalMinimum * 90 + 99) / 100 : legalMinimum; // 90%는 올림
 

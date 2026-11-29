@@ -3,6 +3,7 @@ package albaguard.engine.rule;
 import albaguard.domain.Contract;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
 /**
  * 수습 기간 최저임금 90% 감액이 허용되는지 판단한다 (최저임금법 제5조 제2항, docs/CALC_RULES.md V2).
@@ -16,16 +17,24 @@ final class ProbationReduction {
 
     /** 해당 날짜에 최저임금의 90%까지 감액해 지급해도 되면 true. */
     static boolean isAllowedOn(Contract contract, LocalDate date) {
+        return deniedReason(contract, date).isEmpty();
+    }
+
+    /** 감액이 허용되지 않는 이유(사용자에게 보여 줄 문장). 허용되면 빈 값. */
+    static Optional<String> deniedReason(Contract contract, LocalDate date) {
         if (!contract.probation()) {
-            return false;
+            return Optional.of("수습 중이 아니라서");
         }
         LocalDate start = contract.startDate();
         if (contract.endDate() != null && contract.endDate().isBefore(start.plusYears(1).minusDays(1))) {
-            return false;
+            return Optional.of("계약 기간이 1년 미만이라서");
         }
         if (date.isAfter(start.plusMonths(3))) {
-            return false;
+            return Optional.of("수습 시작 후 3개월이 지나서");
         }
-        return contract.probationEndDate() == null || !date.isAfter(contract.probationEndDate());
+        if (contract.probationEndDate() != null && date.isAfter(contract.probationEndDate())) {
+            return Optional.of("수습 기간이 끝나서");
+        }
+        return Optional.empty();
     }
 }

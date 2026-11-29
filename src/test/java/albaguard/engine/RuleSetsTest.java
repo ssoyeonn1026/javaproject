@@ -2,14 +2,21 @@ package albaguard.engine;
 
 import albaguard.domain.BusinessSize;
 import albaguard.engine.rule.BasePayRule;
+import albaguard.engine.rule.BreakTimeRule;
 import albaguard.engine.rule.HolidayPayRule;
 import albaguard.engine.rule.MinimumWageRule;
 import albaguard.engine.rule.NightPayRule;
 import albaguard.engine.rule.OvertimePayRule;
 import albaguard.engine.rule.PartTimeOvertimeRule;
+import albaguard.engine.rule.PremiumUnpaidRule;
 import albaguard.engine.rule.PayRule;
+import albaguard.engine.rule.ProbationRule;
 import albaguard.engine.rule.ShutdownAllowanceRule;
+import albaguard.engine.rule.ShutdownAllowanceUnpaidRule;
+import albaguard.engine.rule.UnfairDeductionRule;
 import albaguard.engine.rule.ViolationRule;
+import albaguard.engine.rule.WeeklyHolidayUnpaidRule;
+import albaguard.engine.rule.WrittenContractRule;
 import albaguard.engine.rule.WeeklyHolidayPayRule;
 import org.junit.jupiter.api.Test;
 
@@ -37,11 +44,22 @@ class RuleSetsTest {
                 classesOf(RuleSets.payRules(BusinessSize.FIVE_OR_MORE)));
     }
 
+    private static List<Class<?>> violationClassesOf(BusinessSize size) {
+        return RuleSets.violationRules(size).stream().<Class<?>>map(ViolationRule::getClass).toList();
+    }
+
     @Test
-    void 위반_규칙에는_최저임금_규칙이_들어_있다() {
-        for (BusinessSize size : BusinessSize.values()) {
-            assertEquals(List.of(MinimumWageRule.class),
-                    RuleSets.violationRules(size).stream().<Class<?>>map(ViolationRule::getClass).toList());
-        }
+    void 위반_규칙_5인_미만은_가산수당과_휴업수당_미지급을_뺀_6개() {
+        assertEquals(List.of(MinimumWageRule.class, ProbationRule.class, WeeklyHolidayUnpaidRule.class,
+                        BreakTimeRule.class, UnfairDeductionRule.class, WrittenContractRule.class),
+                violationClassesOf(BusinessSize.UNDER_FIVE));
+    }
+
+    @Test
+    void 위반_규칙_5인_이상은_8개_전부() {
+        assertEquals(List.of(MinimumWageRule.class, ProbationRule.class, WeeklyHolidayUnpaidRule.class,
+                        PremiumUnpaidRule.class, BreakTimeRule.class, ShutdownAllowanceUnpaidRule.class,
+                        UnfairDeductionRule.class, WrittenContractRule.class),
+                violationClassesOf(BusinessSize.FIVE_OR_MORE));
     }
 }

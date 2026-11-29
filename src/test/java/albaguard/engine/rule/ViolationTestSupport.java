@@ -47,6 +47,10 @@ final class ViolationTestSupport {
         return new PayLine(PayItem.WEEKLY_HOLIDAY, amount, "주휴");
     }
 
+    static PayLine line(PayItem item, int amount) {
+        return new PayLine(item, amount, item.label());
+    }
+
     static ReceivedPay received(Map<PayItem, Integer> breakdown) {
         return new ReceivedPay(NOV, 800_000, 0, breakdown);
     }

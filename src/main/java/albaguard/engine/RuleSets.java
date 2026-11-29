@@ -2,14 +2,21 @@ package albaguard.engine;
 
 import albaguard.domain.BusinessSize;
 import albaguard.engine.rule.BasePayRule;
+import albaguard.engine.rule.BreakTimeRule;
 import albaguard.engine.rule.HolidayPayRule;
 import albaguard.engine.rule.MinimumWageRule;
 import albaguard.engine.rule.NightPayRule;
 import albaguard.engine.rule.OvertimePayRule;
 import albaguard.engine.rule.PartTimeOvertimeRule;
+import albaguard.engine.rule.PremiumUnpaidRule;
 import albaguard.engine.rule.PayRule;
+import albaguard.engine.rule.ProbationRule;
 import albaguard.engine.rule.ShutdownAllowanceRule;
+import albaguard.engine.rule.ShutdownAllowanceUnpaidRule;
+import albaguard.engine.rule.UnfairDeductionRule;
 import albaguard.engine.rule.ViolationRule;
+import albaguard.engine.rule.WeeklyHolidayUnpaidRule;
+import albaguard.engine.rule.WrittenContractRule;
 import albaguard.engine.rule.WeeklyHolidayPayRule;
 
 import java.util.List;
@@ -42,10 +49,27 @@ public final class RuleSets {
     }
 
     /**
-     * 위반 검사 규칙 목록. 5인 미만에는 적용되지 않는 규칙(가산수당·휴업수당 미지급)은 규칙을 추가할 때
-     * 여기서 사업장 규모로 걸러 낸다.
+     * 위반 검사 규칙 목록 (V1~V8 순서). 5인 미만에는 가산수당·휴업수당이 없으므로
+     * 가산수당 미지급(V4), 휴업수당 미지급(V6) 규칙을 뺀 6개, 5인 이상은 8개 전부.
      */
     public static List<ViolationRule> violationRules(BusinessSize size) {
-        return List.of(new MinimumWageRule());
+        if (size == BusinessSize.FIVE_OR_MORE) {
+            return List.of(
+                    new MinimumWageRule(),
+                    new ProbationRule(),
+                    new WeeklyHolidayUnpaidRule(),
+                    new PremiumUnpaidRule(),
+                    new BreakTimeRule(),
+                    new ShutdownAllowanceUnpaidRule(),
+                    new UnfairDeductionRule(),
+                    new WrittenContractRule());
+        }
+        return List.of(
+                new MinimumWageRule(),
+                new ProbationRule(),
+                new WeeklyHolidayUnpaidRule(),
+                new BreakTimeRule(),
+                new UnfairDeductionRule(),
+                new WrittenContractRule());
     }
 }
