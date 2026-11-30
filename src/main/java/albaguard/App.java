@@ -60,7 +60,8 @@ public class App extends Application {
                 payrollService,
                 comparisonService,
                 violationService,
-                reportService
+                reportService,
+                getHostServices()
         );
 
         Scene scene = new Scene(mainView.getRoot(), 1180, 780);

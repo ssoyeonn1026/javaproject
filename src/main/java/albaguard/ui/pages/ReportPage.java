@@ -4,6 +4,7 @@ import albaguard.service.ReportService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;
 import java.io.File;
+import javafx.application.HostServices;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
@@ -27,6 +28,7 @@ import javafx.stage.FileChooser;
 public class ReportPage implements Page {
 
     private final ReportService reportService;
+    private final HostServices hostServices;
 
     private final VBox root = new VBox(16);
     private final ComboBox<String> formatCombo = new ComboBox<>();
@@ -35,8 +37,9 @@ public class ReportPage implements Page {
 
     private YearMonth currentMonth = YearMonth.now();
 
-    public ReportPage(ReportService reportService) {
+    public ReportPage(ReportService reportService, HostServices hostServices) {
         this.reportService = reportService;
+        this.hostServices = hostServices;
         buildView();
         refresh(currentMonth);
     }
@@ -79,10 +82,13 @@ public class ReportPage implements Page {
         saveBtn.setStyle("-fx-font-weight: bold;");
         saveBtn.setOnAction(e -> exportReport());
 
+        Button browserBtn = new Button("브라우저로 열기");
+        browserBtn.setOnAction(e -> openInBrowser());
+
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox toolbar = new HBox(10, new Label("형식:"), formatCombo, refreshBtn, spacer, saveBtn);
+        HBox toolbar = new HBox(10, new Label("형식:"), formatCombo, refreshBtn, spacer, browserBtn, saveBtn);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
         previewArea.setEditable(false);
@@ -130,6 +136,27 @@ public class ReportPage implements Page {
         } catch (Exception ex) {
             previewArea.setText("");
             statusLabel.setText("미리보기 생성 중 오류가 발생했습니다: " + ex.getMessage());
+        }
+    }
+
+    /** HTML 리포트를 임시 폴더에 만들어 기본 브라우저로 연다. 브라우저가 파일을 읽어야 하므로 즉시 지우지 않는다. */
+    private void openInBrowser() {
+        try {
+            Path tempDir = Files.createTempDirectory("albaguard-report-");
+            Path exported = reportService.export(currentMonth, currentMonth, tempDir);
+            Path file = resolveExportedFile(exported, tempDir, true);
+            if (file == null || !Files.exists(file)) {
+                throw new IllegalStateException("내보내기 결과 파일을 찾을 수 없습니다.");
+            }
+            hostServices.showDocument(file.toUri().toString());
+            statusLabel.setText("브라우저로 열었습니다: " + file);
+        } catch (Exception ex) {
+            statusLabel.setText("브라우저 열기 실패: " + ex.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("열기 오류");
+            alert.setHeaderText("리포트를 브라우저로 여는 중 문제가 발생했습니다.");
+            alert.setContentText(ex.getMessage() != null ? ex.getMessage() : ex.toString());
+            alert.showAndWait();
         }
     }
 
