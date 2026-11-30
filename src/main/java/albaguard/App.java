@@ -53,14 +53,15 @@ public class App extends Application {
         ViolationService violationService = new DefaultViolationService(payrollService, recordService);
         ReportService reportService = new HtmlReportService(recordService, payrollService, comparisonService, violationService);
 
-        AppState appState = new AppState(YearMonth.of(2026, 11));
+        AppState appState = new AppState(YearMonth.now());
         MainView mainView = new MainView(
                 appState,
                 recordService,
                 payrollService,
                 comparisonService,
                 violationService,
-                reportService
+                reportService,
+                getHostServices()
         );
 
         Scene scene = new Scene(mainView.getRoot(), 1180, 780);

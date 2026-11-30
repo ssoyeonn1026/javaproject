@@ -106,6 +106,7 @@ public class WorkRecordPage implements Page {
 
         recordTable.getColumns().setAll(c1, c2, c3, c4, c5, c6);
         recordTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        recordTable.setPlaceholder(new Label("이 날짜의 근무 기록이 없어요. + 추가로 기록하세요."));
     }
 
     private void setupDeductionTable() {
@@ -118,6 +119,7 @@ public class WorkRecordPage implements Page {
 
         deductionTable.getColumns().setAll(c1, c2, c3);
         deductionTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        deductionTable.setPlaceholder(new Label("이번 달 공제 기록이 없어요."));
     }
 
     private void rebuildCalendar(List<WorkRecord> monthRecords) {
