@@ -16,9 +16,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.control.TextArea;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.Region;
@@ -31,8 +29,7 @@ public class ReportPage implements Page {
     private final HostServices hostServices;
 
     private final VBox root = new VBox(16);
-    private final ComboBox<String> formatCombo = new ComboBox<>();
-    private final TextArea previewArea = new TextArea();
+    private final Label previewLabel = new Label();
     private final Label statusLabel = new Label("");
 
     private YearMonth currentMonth = YearMonth.now();
@@ -71,10 +68,6 @@ public class ReportPage implements Page {
         Label descLabel = new Label("선택한 월의 증빙 리포트 미리보기를 확인하고 파일로 저장합니다.");
         descLabel.setStyle("-fx-text-fill: -color-fg-muted;");
 
-        formatCombo.getItems().addAll("HTML", "TXT");
-        formatCombo.setValue("HTML");
-        formatCombo.setOnAction(e -> refreshPreview());
-
         Button refreshBtn = new Button("미리보기 새로고침");
         refreshBtn.setOnAction(e -> refreshPreview());
 
@@ -88,55 +81,26 @@ public class ReportPage implements Page {
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
 
-        HBox toolbar = new HBox(10, new Label("형식:"), formatCombo, refreshBtn, spacer, browserBtn, saveBtn);
+        HBox toolbar = new HBox(10, refreshBtn, spacer, browserBtn, saveBtn);
         toolbar.setAlignment(Pos.CENTER_LEFT);
 
-        previewArea.setEditable(false);
-        previewArea.setWrapText(true);
-        previewArea.setStyle("-fx-font-family: 'Consolas', 'Malgun Gothic', monospace; -fx-font-size: 13px;");
-        VBox.setVgrow(previewArea, Priority.ALWAYS);
+        previewLabel.setWrapText(true);
+        previewLabel.setStyle("-fx-font-size: 14px;");
+        previewLabel.setPadding(new Insets(16));
+        previewLabel.setMaxWidth(Double.MAX_VALUE);
+        previewLabel.setAlignment(Pos.TOP_LEFT);
+        VBox.setVgrow(previewLabel, Priority.ALWAYS);
 
         statusLabel.setStyle("-fx-text-fill: -color-fg-muted;");
 
-        root.getChildren().addAll(titleLabel, descLabel, toolbar, previewArea, statusLabel);
-    }
-
-    private String buildPreviewContent(String format) {
-        String monthText = FormatUtils.formatMonth(currentMonth);
-        if ("HTML".equalsIgnoreCase(format)) {
-            return """
-                    <!DOCTYPE html>
-                    <html lang="ko">
-                    <head>
-                      <meta charset="UTF-8">
-                      <title>알바 지킴이 리포트 - %s</title>
-                    </head>
-                    <body>
-                      <h2>알바 지킴이 증빙 리포트 (%s)</h2>
-                      <p>대상 기간: %s ~ %s</p>
-                      <p>'파일로 저장' 버튼을 누르면 리포트가 생성되어 지정한 위치에 저장됩니다.</p>
-                    </body>
-                    </html>
-                    """.formatted(monthText, monthText, currentMonth, currentMonth);
-        }
-        return """
-                ========================================
-                알바 지킴이 증빙 리포트 (%s)
-                ========================================
-                대상 기간: %s ~ %s
-                '파일로 저장' 버튼을 누르면 리포트가 생성되어 지정한 위치에 저장됩니다.
-                """.formatted(monthText, currentMonth, currentMonth);
+        root.getChildren().addAll(titleLabel, descLabel, toolbar, previewLabel, statusLabel);
     }
 
     private void refreshPreview() {
-        try {
-            String format = formatCombo.getValue();
-            previewArea.setText(buildPreviewContent(format));
-            statusLabel.setText("미리보기가 업데이트되었습니다. (" + FormatUtils.formatMonth(currentMonth) + ")");
-        } catch (Exception ex) {
-            previewArea.setText("");
-            statusLabel.setText("미리보기 생성 중 오류가 발생했습니다: " + ex.getMessage());
-        }
+        String monthText = FormatUtils.formatMonth(currentMonth);
+        previewLabel.setText(monthText + " 리포트에는 근무 기록, 급여 계산, 받은 금액 비교, 위반 의심 항목이 들어가요. "
+                + "'브라우저로 열기'로 내용을 확인하고 '파일로 저장'으로 보관하세요.");
+        statusLabel.setText("");
     }
 
     /** HTML 리포트를 임시 폴더에 만들어 기본 브라우저로 연다. 브라우저가 파일을 읽어야 하므로 즉시 지우지 않는다. */
@@ -144,7 +108,7 @@ public class ReportPage implements Page {
         try {
             Path tempDir = Files.createTempDirectory("albaguard-report-");
             Path exported = reportService.export(currentMonth, currentMonth, tempDir);
-            Path file = resolveExportedFile(exported, tempDir, true);
+            Path file = resolveExportedFile(exported, tempDir);
             if (file == null || !Files.exists(file)) {
                 throw new IllegalStateException("내보내기 결과 파일을 찾을 수 없습니다.");
             }
@@ -161,17 +125,10 @@ public class ReportPage implements Page {
     }
 
     private void exportReport() {
-        String format = formatCombo.getValue();
-        boolean isHtml = "HTML".equalsIgnoreCase(format);
-
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("증빙 리포트 저장");
-        fileChooser.setInitialFileName("albaguard-report-" + currentMonth + (isHtml ? ".html" : ".txt"));
-        fileChooser.getExtensionFilters().add(
-                isHtml
-                        ? new FileChooser.ExtensionFilter("HTML 파일 (*.html)", "*.html")
-                        : new FileChooser.ExtensionFilter("텍스트 파일 (*.txt)", "*.txt")
-        );
+        fileChooser.setInitialFileName("albaguard-report-" + currentMonth + ".html");
+        fileChooser.getExtensionFilters().add(new FileChooser.ExtensionFilter("HTML 파일 (*.html)", "*.html"));
 
         File targetFile = fileChooser.showSaveDialog(root.getScene() != null ? root.getScene().getWindow() : null);
         if (targetFile == null) {
@@ -183,7 +140,7 @@ public class ReportPage implements Page {
             tempDir = Files.createTempDirectory("albaguard-report-");
             Path exported = reportService.export(currentMonth, currentMonth, tempDir);
 
-            Path sourceFile = resolveExportedFile(exported, tempDir, isHtml);
+            Path sourceFile = resolveExportedFile(exported, tempDir);
             if (sourceFile == null || !Files.exists(sourceFile)) {
                 throw new IllegalStateException("내보내기 결과 파일을 찾을 수 없습니다.");
             }
@@ -211,7 +168,7 @@ public class ReportPage implements Page {
         }
     }
 
-    private Path resolveExportedFile(Path exported, Path tempDir, boolean isHtml) throws Exception {
+    private Path resolveExportedFile(Path exported, Path tempDir) throws Exception {
         if (exported != null && Files.isRegularFile(exported)) {
             return exported;
         }
@@ -219,10 +176,9 @@ public class ReportPage implements Page {
         if (searchRoot == null || !Files.exists(searchRoot)) {
             return null;
         }
-        String preferredExt = isHtml ? ".html" : ".txt";
         try (Stream<Path> walk = Files.walk(searchRoot)) {
             return walk.filter(Files::isRegularFile)
-                    .sorted(Comparator.comparing(p -> !p.getFileName().toString().toLowerCase().endsWith(preferredExt)))
+                    .sorted(Comparator.comparing(p -> !p.getFileName().toString().toLowerCase().endsWith(".html")))
                     .findFirst()
                     .orElse(null);
         }
