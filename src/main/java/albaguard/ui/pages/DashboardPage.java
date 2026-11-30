@@ -136,6 +136,8 @@ public class DashboardPage implements Page {
                     Integer received = d.receivedAmount();
                     String receivedText = received == null ? "비교 안 함" : "받음 " + FormatUtils.won(received);
                     Label lbl = new Label(d.item().label() + " (법정 " + FormatUtils.won(d.legalAmount()) + " / " + receivedText + ")");
+                    lbl.setWrapText(true);
+                    lbl.setMinHeight(Region.USE_PREF_SIZE);
                     ProgressBar b1 = new ProgressBar(Math.min(1.0, (double) d.legalAmount() / Math.max(1, max)));
                     b1.setMaxWidth(Double.MAX_VALUE);
                     VBox row = new VBox(3, lbl, b1);
