@@ -1,0 +1,154 @@
+/* ===== 전체 기본 글꼴 및 배경 (애플 감성 파란 테마) ===== */
+.root {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-font-size: 13.5px;
+    -fx-background-color: #f5f7fa;
+    -fx-text-fill: #1d1d1f;
+}
+
+.root .label {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-text-fill: #1d1d1f;
+}
+
+/* ===== 버튼 ===== */
+.root .button {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #007aff;
+    -fx-background-radius: 10;
+    -fx-border-color: #d2e3fc;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-padding: 7 15 7 15;
+    -fx-cursor: hand;
+}
+
+.root .button:hover {
+    -fx-background-color: #eef6ff;
+    -fx-border-color: #99c7ff;
+}
+
+.root .button:pressed {
+    -fx-background-color: #007aff;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #007aff;
+}
+
+/* 메인 액션 버튼(저장 등) */
+.root .button.save-btn {
+    -fx-background-color: #007aff;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #007aff;
+    -fx-font-weight: bold;
+}
+
+.root .button.save-btn:hover {
+    -fx-background-color: #0062cc;
+    -fx-border-color: #0062cc;
+}
+
+/* ===== 입력 필드 / 텍스트 영역 / 콤보박스 ===== */
+.root .text-field,
+.root .text-area,
+.root .combo-box {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #1d1d1f;
+    -fx-prompt-text-fill: #8e8e93;
+    -fx-background-radius: 9;
+    -fx-border-color: #d8dee9;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+}
+
+.root .text-field:focused,
+.root .text-area:focused,
+.root .combo-box:focused {
+    -fx-border-color: #007aff;
+    -fx-border-width: 1.5;
+}
+
+/* ===== DatePicker & CheckBox (근무 기록 추가 창 등) ===== */
+.root .date-picker,
+.root .date-picker .text-field,
+.root .check-box {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-text-fill: #1d1d1f;
+}
+
+.root .date-picker {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 9;
+    -fx-border-color: #d8dee9;
+    -fx-border-width: 1;
+    -fx-border-radius: 9;
+}
+
+.root .date-picker .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.root .check-box .box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c7d2fe;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.root .check-box:selected .box {
+    -fx-background-color: #007aff;
+    -fx-border-color: #007aff;
+}
+
+.root .check-box:selected .mark {
+    -fx-background-color: #ffffff;
+}
+
+/* ===== 표 (TableView) ===== */
+.root .table-view {
+    -fx-font-family: "Malgun Gothic", sans-serif;
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 1;
+    -fx-border-radius: 12;
+}
+
+.root .table-view .column-header-background {
+    -fx-background-color: #f0f6ff;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.root .table-view .column-header,
+.root .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: #e5e5ea;
+    -fx-border-width: 0 0 1 0;
+}
+
+.root .table-view .column-header .label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1d4ed8;
+}
+
+.root .table-view .table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1 0;
+}
+
+.root .table-view .table-row-cell:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.root .table-view .table-row-cell:selected .text {
+    -fx-fill: #1d4ed8;
+}
+
+/* ===== 스크롤 영역 ===== */
+.root .scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background: transparent;
+}
