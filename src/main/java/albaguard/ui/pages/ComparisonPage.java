@@ -77,6 +77,7 @@ public class ComparisonPage implements Page {
 
         table.getColumns().setAll(c1, c2, c3, c4);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setPlaceholder(new Label("받은 금액을 입력하면 항목별로 비교해요."));
 
         view.getChildren().addAll(title, row, taxHint, summaryLabel, table);
     }
