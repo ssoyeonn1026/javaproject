@@ -10,6 +10,8 @@ import albaguard.service.RecordService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;
 import java.time.YearMonth;
+import java.util.EnumMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
 import javafx.beans.property.SimpleStringProperty;
@@ -23,6 +25,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 
@@ -34,6 +37,7 @@ public class ComparisonPage implements Page {
     private final VBox view = new VBox(16);
     private final TextField inputField = new TextField();
     private final TextField taxField = new TextField();
+    private final Map<PayItem, TextField> itemFields = new LinkedHashMap<>();
     private final Label summaryLabel = new Label();
     private final TableView<ItemDifference> table = new TableView<>();
     private YearMonth currentMonth;
@@ -63,6 +67,21 @@ public class ComparisonPage implements Page {
         Label taxHint = new Label("3.3% 원천징수, 4대보험처럼 합법적으로 뗀 금액은 덜 받은 돈에서 제외돼요.");
         taxHint.setStyle("-fx-font-size: 12px; -fx-text-fill: -color-fg-muted;");
 
+        Label itemTitle = new Label("급여명세서 항목별 금액 (선택)");
+        itemTitle.setStyle("-fx-font-weight: bold;");
+        Label itemHint = new Label("명세서에 적힌 항목만 입력하세요. 빈칸은 비교하지 않고, 0을 적으면 받지 않은 것으로 봐요.");
+        itemHint.setStyle("-fx-font-size: 12px; -fx-text-fill: -color-fg-muted;");
+        FlowPane itemPane = new FlowPane(16, 8);
+        for (PayItem item : PayItem.values()) {
+            TextField f = new TextField();
+            f.setPromptText("빈칸=비교 안 함");
+            f.setPrefWidth(130);
+            itemFields.put(item, f);
+            HBox cell = new HBox(6, new Label(item.label() + ":"), f);
+            cell.setAlignment(Pos.CENTER_LEFT);
+            itemPane.getChildren().add(cell);
+        }
+
         summaryLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
         TableColumn<ItemDifference, String> c1 = new TableColumn<>("항목");
@@ -79,7 +98,7 @@ public class ComparisonPage implements Page {
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         table.setPlaceholder(new Label("받은 금액을 입력하면 항목별로 비교해요."));
 
-        view.getChildren().addAll(title, row, taxHint, summaryLabel, table);
+        view.getChildren().addAll(title, row, taxHint, itemTitle, itemHint, itemPane, summaryLabel, table);
     }
 
     private void saveReceived() {
@@ -94,10 +113,20 @@ public class ComparisonPage implements Page {
             if (tax < 0) {
                 throw new IllegalArgumentException("세금·보험 공제액은 0 이상이어야 합니다.");
             }
-            // 이 화면에서는 항목별 명세서를 입력하지 않으므로, 이미 저장된 항목별 금액은 그대로 유지한다
-            Map<PayItem, Integer> breakdown = recordService.getReceivedPay(currentMonth)
-                    .map(ReceivedPay::breakdown)
-                    .orElse(Map.of());
+            // 빈칸은 명세서에 없는 항목이므로 Map에 넣지 않는다. 0은 "받지 않음"으로 넣는다.
+            Map<PayItem, Integer> breakdown = new EnumMap<>(PayItem.class);
+            for (Map.Entry<PayItem, TextField> e : itemFields.entrySet()) {
+                String text = e.getValue().getText();
+                if (text == null || text.isBlank()) {
+                    continue;
+                }
+                String name = e.getKey().label() + " 금액";
+                int v = FormatUtils.parseInt(text, name);
+                if (v < 0) {
+                    throw new IllegalArgumentException(name + "은(는) 0 이상이어야 합니다.");
+                }
+                breakdown.put(e.getKey(), v);
+            }
             recordService.saveReceivedPay(new ReceivedPay(currentMonth, amt, tax, breakdown));
             refresh(currentMonth);
             new Alert(Alert.AlertType.INFORMATION, "받은 금액이 저장되었습니다.").showAndWait();
@@ -123,10 +152,15 @@ public class ComparisonPage implements Page {
                 rp -> {
                     inputField.setText(String.valueOf(rp.totalAmount()));
                     taxField.setText(String.valueOf(rp.taxAndInsurance()));
+                    itemFields.forEach((item, f) -> {
+                        Integer v = rp.breakdown().get(item);
+                        f.setText(v == null ? "" : String.valueOf(v));
+                    });
                 },
                 () -> {
                     inputField.clear();
                     taxField.clear();
+                    itemFields.values().forEach(TextField::clear);
                 }
         );
 
