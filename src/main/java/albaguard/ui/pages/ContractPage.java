@@ -2,7 +2,7 @@ package albaguard.ui.pages;
 
 import albaguard.domain.BusinessSize;
 import albaguard.domain.Contract;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.RecordService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;

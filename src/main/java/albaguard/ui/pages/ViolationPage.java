@@ -1,7 +1,7 @@
 package albaguard.ui.pages;
 
 import albaguard.domain.Violation;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.ViolationService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;

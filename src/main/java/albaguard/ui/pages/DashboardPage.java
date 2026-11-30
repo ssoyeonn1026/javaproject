@@ -4,7 +4,7 @@ import albaguard.domain.ComparisonResult;
 import albaguard.domain.ItemDifference;
 import albaguard.domain.PayrollResult;
 import albaguard.domain.Violation;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.ComparisonService;
 import albaguard.service.PayrollService;
 import albaguard.service.ViolationService;

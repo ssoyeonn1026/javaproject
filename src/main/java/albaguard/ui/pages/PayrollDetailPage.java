@@ -2,7 +2,7 @@ package albaguard.ui.pages;
 
 import albaguard.domain.PayLine;
 import albaguard.domain.PayrollResult;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.PayrollService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;

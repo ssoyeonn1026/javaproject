@@ -78,7 +78,7 @@ public class FakeRecordService implements RecordService {
         breakdown.put(PayItem.BASE, 789480);
         breakdown.put(PayItem.WEEKLY_HOLIDAY, 0);
         breakdown.put(PayItem.NIGHT, 77720);
-        receivedPays.put(nov, new ReceivedPay(nov, 867200, breakdown));
+        receivedPays.put(nov, new ReceivedPay(nov, 838590, 28610, breakdown));
     }
 
     @Override

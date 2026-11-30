@@ -2,14 +2,15 @@ package albaguard.ui.pages;
 
 import albaguard.domain.ComparisonResult;
 import albaguard.domain.ItemDifference;
+import albaguard.domain.PayItem;
 import albaguard.domain.ReceivedPay;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.ComparisonService;
 import albaguard.service.RecordService;
 import albaguard.ui.FormatUtils;
 import albaguard.ui.Page;
 import java.time.YearMonth;
-import java.util.Collections;
+import java.util.Map;
 import java.util.Optional;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -32,6 +33,7 @@ public class ComparisonPage implements Page {
 
     private final VBox view = new VBox(16);
     private final TextField inputField = new TextField();
+    private final TextField taxField = new TextField();
     private final Label summaryLabel = new Label();
     private final TableView<ItemDifference> table = new TableView<>();
     private YearMonth currentMonth;
@@ -48,12 +50,18 @@ public class ComparisonPage implements Page {
         Label title = new Label("받은 금액 비교");
         title.setStyle("-fx-font-size: 22px; -fx-font-weight: bold;");
 
-        inputField.setPromptText("예: 867200");
+        inputField.setPromptText("예: 838590");
+        taxField.setPromptText("없으면 0");
         Button saveBtn = new Button("저장");
         saveBtn.setOnAction(e -> saveReceived());
 
-        HBox row = new HBox(10, new Label("받은 금액(원):"), inputField, saveBtn);
+        HBox row = new HBox(10,
+                new Label("실제 입금액(원):"), inputField,
+                new Label("세금·보험 공제액(원):"), taxField,
+                saveBtn);
         row.setAlignment(Pos.CENTER_LEFT);
+        Label taxHint = new Label("3.3% 원천징수, 4대보험처럼 합법적으로 뗀 금액은 덜 받은 돈에서 제외돼요.");
+        taxHint.setStyle("-fx-font-size: 12px; -fx-text-fill: -color-fg-muted;");
 
         summaryLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold;");
 
@@ -63,23 +71,33 @@ public class ComparisonPage implements Page {
         c2.setCellValueFactory(p -> new SimpleStringProperty(FormatUtils.won(p.getValue().legalAmount())));
         TableColumn<ItemDifference, String> c3 = new TableColumn<>("받음");
         c3.setCellValueFactory(p -> new SimpleStringProperty(
-                p.getValue().receivedAmount() == null ? "미입력" : FormatUtils.won(p.getValue().receivedAmount())));
+                p.getValue().receivedAmount() == null ? "비교 안 함" : FormatUtils.won(p.getValue().receivedAmount())));
         TableColumn<ItemDifference, String> c4 = new TableColumn<>("차액");
         c4.setCellValueFactory(p -> new SimpleStringProperty(FormatUtils.signedWon(p.getValue().difference())));
 
         table.getColumns().setAll(c1, c2, c3, c4);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
 
-        view.getChildren().addAll(title, row, summaryLabel, table);
+        view.getChildren().addAll(title, row, taxHint, summaryLabel, table);
     }
 
     private void saveReceived() {
         try {
-            int amt = FormatUtils.parseInt(inputField.getText(), "받은 금액");
+            int amt = FormatUtils.parseInt(inputField.getText(), "실제 입금액");
             if (amt < 0) {
-                throw new IllegalArgumentException("받은 금액은 0 이상이어야 합니다.");
+                throw new IllegalArgumentException("실제 입금액은 0 이상이어야 합니다.");
             }
-            recordService.saveReceivedPay(new ReceivedPay(currentMonth, amt, Collections.emptyMap()));
+            int tax = taxField.getText() == null || taxField.getText().isBlank()
+                    ? 0
+                    : FormatUtils.parseInt(taxField.getText(), "세금·보험 공제액");
+            if (tax < 0) {
+                throw new IllegalArgumentException("세금·보험 공제액은 0 이상이어야 합니다.");
+            }
+            // 이 화면에서는 항목별 명세서를 입력하지 않으므로, 이미 저장된 항목별 금액은 그대로 유지한다
+            Map<PayItem, Integer> breakdown = recordService.getReceivedPay(currentMonth)
+                    .map(ReceivedPay::breakdown)
+                    .orElse(Map.of());
+            recordService.saveReceivedPay(new ReceivedPay(currentMonth, amt, tax, breakdown));
             refresh(currentMonth);
             new Alert(Alert.AlertType.INFORMATION, "받은 금액이 저장되었습니다.").showAndWait();
         } catch (ValidationException | IllegalArgumentException ex) {
@@ -101,8 +119,14 @@ public class ComparisonPage implements Page {
     public void refresh(YearMonth month) {
         this.currentMonth = month;
         recordService.getReceivedPay(month).ifPresentOrElse(
-                rp -> inputField.setText(String.valueOf(rp.totalAmount())),
-                inputField::clear
+                rp -> {
+                    inputField.setText(String.valueOf(rp.totalAmount()));
+                    taxField.setText(String.valueOf(rp.taxAndInsurance()));
+                },
+                () -> {
+                    inputField.clear();
+                    taxField.clear();
+                }
         );
 
         try {
@@ -111,7 +135,8 @@ public class ComparisonPage implements Page {
                 ComparisonResult res = opt.get();
                 summaryLabel.setText(
                         "법정 " + FormatUtils.won(res.legalTotal())
-                                + " / 받음 " + FormatUtils.won(res.receivedTotal())
+                                + " / 입금 " + FormatUtils.won(res.receivedTotal())
+                                + " / 세전 지급 " + FormatUtils.won(res.grossReceived())
                                 + " / 공제 " + FormatUtils.won(res.deductionTotal())
                                 + " / 차액 " + FormatUtils.signedWon(res.difference())
                 );

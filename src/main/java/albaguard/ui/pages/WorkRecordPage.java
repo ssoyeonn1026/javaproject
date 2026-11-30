@@ -2,7 +2,7 @@ package albaguard.ui.pages;
 
 import albaguard.domain.Deduction;
 import albaguard.domain.WorkRecord;
-import albaguard.exception.ValidationException;
+import albaguard.service.ValidationException;
 import albaguard.service.RecordService;
 import albaguard.ui.AppState;
 import albaguard.ui.FormatUtils;

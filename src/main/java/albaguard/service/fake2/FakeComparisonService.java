@@ -19,10 +19,11 @@ public class FakeComparisonService implements ComparisonService {
         );
         return Optional.of(new ComparisonResult(
                 month,
-                1025808,
-                867200,
-                10000,
-                158608,
+                1025808,   // 법정 급여 합계
+                838590,    // 실제 입금액
+                867200,    // 세전 지급액 = 입금액 838,590 + 세금·보험 28,610
+                10000,     // 기타 공제 합계
+                158608,    // 차액 = 법정 합계 - 세전 지급액
                 items
         ));
     }

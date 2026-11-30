@@ -46,7 +46,7 @@ public final class FormatUtils {
     }
 
     public static String formatDate(LocalDate date) {
-        return date == null ? "전체 월" : date.format(DATE_FMT);
+        return date == null ? "월 전체" : date.format(DATE_FMT);
     }
 
     public static String formatShortDate(LocalDate date) {
