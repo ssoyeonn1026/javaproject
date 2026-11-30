@@ -133,13 +133,18 @@ public class DashboardPage implements Page {
                         .max().orElse(1);
 
                 for (ItemDifference d : comp.items()) {
-                    int rAmt = d.receivedAmount() != null ? d.receivedAmount() : 0;
-                    Label lbl = new Label(d.item().label() + " (법정 " + FormatUtils.won(d.legalAmount()) + " / 받음 " + FormatUtils.won(rAmt) + ")");
+                    Integer received = d.receivedAmount();
+                    String receivedText = received == null ? "비교 안 함" : "받음 " + FormatUtils.won(received);
+                    Label lbl = new Label(d.item().label() + " (법정 " + FormatUtils.won(d.legalAmount()) + " / " + receivedText + ")");
                     ProgressBar b1 = new ProgressBar(Math.min(1.0, (double) d.legalAmount() / Math.max(1, max)));
                     b1.setMaxWidth(Double.MAX_VALUE);
-                    ProgressBar b2 = new ProgressBar(Math.min(1.0, (double) rAmt / Math.max(1, max)));
-                    b2.setMaxWidth(Double.MAX_VALUE);
-                    chartBox.getChildren().add(new VBox(3, lbl, b1, b2));
+                    VBox row = new VBox(3, lbl, b1);
+                    if (received != null) {
+                        ProgressBar b2 = new ProgressBar(Math.min(1.0, (double) received / Math.max(1, max)));
+                        b2.setMaxWidth(Double.MAX_VALUE);
+                        row.getChildren().add(b2);
+                    }
+                    chartBox.getChildren().add(row);
                 }
             } else {
                 recVal.setText("미입력");
