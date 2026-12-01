@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="600" viewBox="0 0 820 600" font-family="Malgun Gothic, Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#444" stroke-width="1.4"/></marker></defs>
+<rect width="820" height="600" fill="#ffffff"/>
+<rect x="190" y="30" width="610" height="550" fill="none" stroke="#333" stroke-width="1.2"/>
+<text x="205" y="54" font-size="15" font-weight="bold" fill="#222">알바 지킴이 (AlbaGuard)</text>
+<circle cx="85" cy="252" r="14" fill="none" stroke="#222" stroke-width="1.5"/>
+<line x1="85" y1="266" x2="85" y2="310" stroke="#222" stroke-width="1.5"/>
+<line x1="63" y1="282" x2="107" y2="282" stroke="#222" stroke-width="1.5"/>
+<line x1="85" y1="310" x2="67" y2="340" stroke="#222" stroke-width="1.5"/>
+<line x1="85" y1="310" x2="103" y2="340" stroke="#222" stroke-width="1.5"/>
+<text x="85" y="362" font-size="14" text-anchor="middle" fill="#222">아르바이트 근로자</text>
+<line x1="111" y1="290" x2="262" y2="90" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="152" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="214" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="276" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="338" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="400" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="462" stroke="#555" stroke-width="1"/>
+<line x1="111" y1="290" x2="262" y2="524" stroke="#555" stroke-width="1"/>
+<ellipse cx="380" cy="90" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="87" font-size="14" text-anchor="middle" fill="#111">근로 조건 설정</text>
+<text x="380" y="104" font-size="11" text-anchor="middle" fill="#666">UC-01</text>
+<ellipse cx="380" cy="152" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="149" font-size="14" text-anchor="middle" fill="#111">근무 기록 관리</text>
+<text x="380" y="166" font-size="11" text-anchor="middle" fill="#666">UC-02</text>
+<ellipse cx="380" cy="214" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="211" font-size="14" text-anchor="middle" fill="#111">공제 기록 입력</text>
+<text x="380" y="228" font-size="11" text-anchor="middle" fill="#666">UC-03</text>
+<ellipse cx="380" cy="276" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="273" font-size="14" text-anchor="middle" fill="#111">받은 금액 입력</text>
+<text x="380" y="290" font-size="11" text-anchor="middle" fill="#666">UC-04</text>
+<ellipse cx="380" cy="338" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="335" font-size="14" text-anchor="middle" fill="#111">법정 급여 조회</text>
+<text x="380" y="352" font-size="11" text-anchor="middle" fill="#666">UC-05</text>
+<ellipse cx="380" cy="400" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="397" font-size="14" text-anchor="middle" fill="#111">받은 금액 비교</text>
+<text x="380" y="414" font-size="11" text-anchor="middle" fill="#666">UC-06</text>
+<ellipse cx="380" cy="462" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="459" font-size="14" text-anchor="middle" fill="#111">위반 의심 확인</text>
+<text x="380" y="476" font-size="11" text-anchor="middle" fill="#666">UC-07</text>
+<ellipse cx="380" cy="524" rx="118" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="380" y="521" font-size="14" text-anchor="middle" fill="#111">기간 리포트 저장</text>
+<text x="380" y="538" font-size="11" text-anchor="middle" fill="#666">UC-08</text>
+<ellipse cx="680" cy="183" rx="95" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="680" y="188" font-size="14" text-anchor="middle" fill="#111">입력값 검증</text>
+<ellipse cx="680" cy="400" rx="95" ry="25" fill="#ffffff" stroke="#333" stroke-width="1"/>
+<text x="680" y="405" font-size="14" text-anchor="middle" fill="#111">법정 급여 계산</text>
+<line x1="498" y1="90" x2="585" y2="183" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="152" x2="585" y2="183" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="214" x2="585" y2="183" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="276" x2="585" y2="183" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="338" x2="585" y2="400" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="400" x2="585" y2="400" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="462" x2="585" y2="400" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<line x1="498" y1="524" x2="585" y2="400" stroke="#444" stroke-width="1" stroke-dasharray="6 4" marker-end="url(#a)"/>
+<text x="680" y="231" font-size="12" text-anchor="middle" fill="#444">«include»</text>
+<text x="680" y="448" font-size="12" text-anchor="middle" fill="#444">«include»</text>
+</svg>
