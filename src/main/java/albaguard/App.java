@@ -67,6 +67,8 @@ public class App extends Application {
         Scene scene = new Scene(mainView.getRoot(), 1180, 780);
         stage.setTitle("알바 지킴이");
         stage.setScene(scene);
+        stage.setMinWidth(1000);
+        stage.setMinHeight(700);
         stage.show();
         
         var cssUrl = getClass().getResource("/style.css");

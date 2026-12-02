@@ -198,10 +198,19 @@ public class WorkRecordPage implements Page {
         });
     }
 
+    private boolean confirmDelete() {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION, "정말 삭제할까요?");
+        alert.setHeaderText(null);
+        return alert.showAndWait().filter(btn -> btn == ButtonType.OK).isPresent();
+    }
+
     private void deleteRecord() {
         WorkRecord target = recordTable.getSelectionModel().getSelectedItem();
         if (target == null) {
             showWarn("삭제할 기록을 선택해 주세요.");
+            return;
+        }
+        if (!confirmDelete()) {
             return;
         }
         recordService.deleteRecord(target.id());
@@ -223,6 +232,9 @@ public class WorkRecordPage implements Page {
         Deduction target = deductionTable.getSelectionModel().getSelectedItem();
         if (target == null) {
             showWarn("삭제할 공제 기록을 선택해 주세요.");
+            return;
+        }
+        if (!confirmDelete()) {
             return;
         }
         recordService.deleteDeduction(target.id());

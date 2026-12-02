@@ -119,6 +119,7 @@ public class ContractPage implements Page {
         form.add(writtenCheck, 1, r++);
 
         Button saveBtn = new Button("저장");
+        saveBtn.setDefaultButton(true);
         saveBtn.setStyle("-fx-font-weight: bold; -fx-padding: 10 20 10 20;");
         saveBtn.setOnAction(e -> save());
 
@@ -165,7 +166,7 @@ public class ContractPage implements Page {
             );
 
             recordService.saveContract(c);
-            new Alert(Alert.AlertType.INFORMATION, "근로 조건이 저장되었습니다.").showAndWait();
+            new Alert(Alert.AlertType.INFORMATION, "근로 조건을 저장했어요.").showAndWait();
             if (onSaved != null) {
                 onSaved.run();
             }

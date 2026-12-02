@@ -49,7 +49,7 @@ public class ViolationPage implements Page {
             titleLabel.setText(FormatUtils.formatMonth(month) + " 위반 알림 (" + list.size() + "건)");
 
             if (list.isEmpty()) {
-                Label empty = new Label("위반 0건 · 감지된 법 위반 의심 항목이 없습니다.");
+                Label empty = new Label("위반 0건 · 감지된 법 위반 의심 항목이 없어요.");
                 empty.setStyle("-fx-font-size: 15px; -fx-text-fill: -color-fg-muted;");
                 listBox.getChildren().add(empty);
                 return;

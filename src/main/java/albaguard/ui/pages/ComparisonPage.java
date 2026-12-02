@@ -57,6 +57,7 @@ public class ComparisonPage implements Page {
         inputField.setPromptText("예: 838590");
         taxField.setPromptText("없으면 0");
         Button saveBtn = new Button("저장");
+        saveBtn.setDefaultButton(true);
         saveBtn.setOnAction(e -> saveReceived());
 
         HBox row = new HBox(10,
@@ -129,7 +130,7 @@ public class ComparisonPage implements Page {
             }
             recordService.saveReceivedPay(new ReceivedPay(currentMonth, amt, tax, breakdown));
             refresh(currentMonth);
-            new Alert(Alert.AlertType.INFORMATION, "받은 금액이 저장되었습니다.").showAndWait();
+            new Alert(Alert.AlertType.INFORMATION, "받은 금액을 저장했어요.").showAndWait();
         } catch (ValidationException | IllegalArgumentException ex) {
             new Alert(Alert.AlertType.WARNING, ex.getMessage()).showAndWait();
         }

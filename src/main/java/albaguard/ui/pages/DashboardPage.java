@@ -151,13 +151,13 @@ public class DashboardPage implements Page {
             } else {
                 recVal.setText("미입력");
                 diffVal.setText("-");
-                chartBox.getChildren().add(new Label("받은 금액이 아직 입력되지 않았습니다."));
+                chartBox.getChildren().add(new Label("받은 금액이 아직 입력되지 않았어요."));
             }
 
             List<Violation> list = violationService.detect(month);
             violHeading.setText("위반 의심 " + list.size() + "건");
             if (list.isEmpty()) {
-                violPreview.getChildren().add(new Label("감지된 법 위반 의심 항목이 없습니다."));
+                violPreview.getChildren().add(new Label("감지된 법 위반 의심 항목이 없어요."));
             } else {
                 for (Violation v : list.stream().limit(2).toList()) {
                     VBox item = new VBox(4);
