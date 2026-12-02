@@ -53,6 +53,7 @@ public class ComparisonPage implements Page {
         inputField.setPromptText("예: 838590");
         taxField.setPromptText("없으면 0");
         Button saveBtn = new Button("저장");
+        saveBtn.setDefaultButton(true);
         saveBtn.setOnAction(e -> saveReceived());
 
         HBox row = new HBox(10,
