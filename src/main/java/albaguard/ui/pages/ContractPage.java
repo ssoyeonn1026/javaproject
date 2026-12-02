@@ -166,7 +166,7 @@ public class ContractPage implements Page {
             );
 
             recordService.saveContract(c);
-            new Alert(Alert.AlertType.INFORMATION, "근로 조건이 저장되었습니다.").showAndWait();
+            new Alert(Alert.AlertType.INFORMATION, "근로 조건을 저장했어요.").showAndWait();
             if (onSaved != null) {
                 onSaved.run();
             }

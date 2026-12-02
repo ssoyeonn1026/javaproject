@@ -126,10 +126,10 @@ public class ReportPage implements Page {
         try {
             String format = formatCombo.getValue();
             previewArea.setText(buildPreviewContent(format));
-            statusLabel.setText("미리보기가 업데이트되었습니다. (" + FormatUtils.formatMonth(currentMonth) + ")");
+            statusLabel.setText("미리보기가 업데이트됐어요. (" + FormatUtils.formatMonth(currentMonth) + ")");
         } catch (Exception ex) {
             previewArea.setText("");
-            statusLabel.setText("미리보기 생성 중 오류가 발생했습니다: " + ex.getMessage());
+            statusLabel.setText("미리보기 생성 중 오류가 발생했어요: " + ex.getMessage());
         }
     }
 
@@ -169,14 +169,14 @@ public class ReportPage implements Page {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
             alert.setTitle("저장 완료");
             alert.setHeaderText(null);
-            alert.setContentText("리포트가 저장되었습니다.\n" + targetPath);
+            alert.setContentText("리포트가 저장됐어요.\n" + targetPath);
             alert.showAndWait();
         } catch (Exception ex) {
             statusLabel.setText("저장 실패: " + ex.getMessage());
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("저장 오류");
-            alert.setHeaderText("리포트 저장 중 문제가 발생했습니다.");
+            alert.setHeaderText("리포트 저장 중 문제가 발생했어요.");
             alert.setContentText(ex.getMessage() != null ? ex.getMessage() : ex.toString());
             alert.showAndWait();
         } finally {

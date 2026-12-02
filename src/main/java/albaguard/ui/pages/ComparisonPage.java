@@ -100,7 +100,7 @@ public class ComparisonPage implements Page {
                     .orElse(Map.of());
             recordService.saveReceivedPay(new ReceivedPay(currentMonth, amt, tax, breakdown));
             refresh(currentMonth);
-            new Alert(Alert.AlertType.INFORMATION, "받은 금액이 저장되었습니다.").showAndWait();
+            new Alert(Alert.AlertType.INFORMATION, "받은 금액을 저장했어요.").showAndWait();
         } catch (ValidationException | IllegalArgumentException ex) {
             new Alert(Alert.AlertType.WARNING, ex.getMessage()).showAndWait();
         }
