@@ -41,7 +41,8 @@ public class MainView {
             PayrollService payrollService,
             ComparisonService comparisonService,
             ViolationService violationService,
-            ReportService reportService
+            ReportService reportService,
+            javafx.application.HostServices hostServices
     ) {
         this.appState = appState;
 
@@ -50,7 +51,7 @@ public class MainView {
         pages.put("급여 상세", new PayrollDetailPage(payrollService));
         pages.put("받은 금액 비교", new ComparisonPage(recordService, comparisonService));
         pages.put("위반 알림", new ViolationPage(violationService));
-        pages.put("리포트", new ReportPage(reportService));
+        pages.put("리포트", new ReportPage(reportService, hostServices));
         pages.put("근로 조건 설정", new ContractPage(recordService, () -> navigateTo("대시보드")));
 
         root.setTop(buildTopBar());

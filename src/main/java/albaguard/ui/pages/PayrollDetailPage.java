@@ -43,6 +43,7 @@ public class PayrollDetailPage implements Page {
 
         table.getColumns().setAll(c1, c2, c3);
         table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
+        table.setPlaceholder(new Label("이번 달 근무 기록이 없어요."));
 
         totalLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
         view.getChildren().addAll(titleLabel, table, totalLabel);
