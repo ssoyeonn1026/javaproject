@@ -16,6 +16,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
@@ -106,12 +107,6 @@ public class ReportPage implements Page {
     /** HTML 리포트를 임시 폴더에 만들어 기본 브라우저로 연다. 브라우저가 파일을 읽어야 하므로 즉시 지우지 않는다. */
     private void openInBrowser() {
         try {
-            String format = formatCombo.getValue();
-            previewArea.setText(buildPreviewContent(format));
-            statusLabel.setText("미리보기가 업데이트됐어요. (" + FormatUtils.formatMonth(currentMonth) + ")");
-        } catch (Exception ex) {
-            previewArea.setText("");
-            statusLabel.setText("미리보기 생성 중 오류가 발생했어요: " + ex.getMessage());
             Path tempDir = Files.createTempDirectory("albaguard-report-");
             Path exported = reportService.export(currentMonth, currentMonth, tempDir);
             Path file = resolveExportedFile(exported, tempDir);
